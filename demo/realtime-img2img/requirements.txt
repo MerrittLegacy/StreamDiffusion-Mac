@@ -1,5 +1,8 @@
 diffusers==0.33.1
-transformers==4.35.2
+# transformers 4.35.2 is incompatible with diffusers 0.33.1: diffusers' IP-Adapter
+# loader imports SiglipImageProcessor, which only exists in transformers >= 4.45.
+# 4.49.0 is verified working with this stack on macOS (Apple Silicon / MPS).
+transformers==4.49.0
 --pre
 torch
 torchvision
